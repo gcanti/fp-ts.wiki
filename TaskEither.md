@@ -1,3 +1,25 @@
+# FAQ
+
+How can I go from `ReadonlyArray<TaskEither<E, A>>` to `TaskEither<E, ReadonlyArray<A>>`?
+
+```ts
+import * as TE from 'fp-ts/TaskEither'
+
+export const solution: <E, A>(ts: ReadonlyArray<TE.TaskEither<E, A>>) => TE.TaskEither<E, ReadonlyArray<A>> =
+  TE.sequenceArray
+```
+
+How can I go from `ReadonlyArray<TaskEither<E, A>>` to `Task<ReadonlyArray<Either<E, A>>>`?
+
+```ts
+import * as TE from 'fp-ts/TaskEither'
+import * as T from 'fp-ts/Task'
+import * as E from 'fp-ts/Either'
+
+export const solution: <E, A>(ts: ReadonlyArray<TE.TaskEither<E, A>>) => T.Task<ReadonlyArray<E.Either<E, A>>> =
+  T.sequenceArray
+```
+
 # Comparison with `Promise` methods
 
 A table comparing `Task` / `TaskEither` with `Promise`. It assumes the following imports:
