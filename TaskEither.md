@@ -1,6 +1,6 @@
 # FAQ
 
-**How can I go from `ReadonlyArray<TaskEither<E, A>>` to `TaskEither<E, ReadonlyArray<A>>`?**
+#### How can I go from `ReadonlyArray<TaskEither<E, A>>` to `TaskEither<E, ReadonlyArray<A>>`?
 
 ```ts
 import * as TE from 'fp-ts/TaskEither'
@@ -10,7 +10,7 @@ export const solution: <E, A>(
 ) => TE.TaskEither<E, ReadonlyArray<A>> = TE.sequenceArray
 ```
 
-**How can I go from `ReadonlyArray<TaskEither<E, A>>` to `Task<ReadonlyArray<Either<E, A>>>`?**
+#### How can I go from `ReadonlyArray<TaskEither<E, A>>` to `Task<ReadonlyArray<Either<E, A>>>`?
 
 ```ts
 import * as TE from 'fp-ts/TaskEither'
