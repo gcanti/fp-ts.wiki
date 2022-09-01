@@ -1,1 +1,2 @@
 - [Option](Option)
+- [TaskEither](TaskEither)
