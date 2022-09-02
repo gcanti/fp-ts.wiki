@@ -82,6 +82,29 @@ const solution: (input: ReadonlyArray<string>) => number = flow(
 )
 ```
 
+**Problem**
+
+> I have two `Option<T[]>` and want to operate on the concatenated value of both, i.e. for `O.some([1, 2])` and `O.some([3])` I'd like to work on `[1, 2, 3]` while in the case any of the two is `O.none` I still want the value of the other. What's the most convenient way to concatenate those?
+
+**Solution**
+
+```ts
+import * as assert from 'assert'
+import * as O from 'fp-ts/Option'
+import * as RA from 'fp-ts/ReadonlyArray'
+
+const solution = <A>(
+  o1: O.Option<ReadonlyArray<A>>,
+  o2: O.Option<ReadonlyArray<A>>
+): O.Option<ReadonlyArray<A>> => {
+  return O.getMonoid(RA.getSemigroup<A>()).concat(o1, o2)
+}
+
+assert.deepStrictEqual(solution(O.some([1, 2]), O.some([3])), O.some([1, 2, 3]))
+assert.deepStrictEqual(solution(O.none, O.some([3])), O.some([3]))
+assert.deepStrictEqual(solution(O.some([1, 2]), O.none), O.some([1, 2]))
+```
+
 # Footguns
 
 APIs returning a sentinel value
