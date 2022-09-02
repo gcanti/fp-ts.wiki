@@ -74,7 +74,7 @@ const solution = (
 ): E.Either<ReadonlyArray<string>, number> => {
   return pipe(
     input,
-    RA.traverse(E.getApplicativeValidation(RA.getMonoid<string>()))((s) =>
+    RA.traverse(E.getApplicativeValidation(RA.getSemigroup<string>()))((s) =>
       pipe(s, parseInteger, E.mapLeft(RA.of))
     ),
     E.map(getSum)
