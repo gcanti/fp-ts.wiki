@@ -1,3 +1,9 @@
+# FAQ
+
+> What's the difference between `ApplyPar` and `ApplySeq`
+
+`ApplyPar` runs tasks in parallel, `ApplySeq` runs tasks sequentially
+
 # How-to
 
 **Problem**
