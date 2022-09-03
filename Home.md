@@ -52,3 +52,7 @@ type MyEffect<R, E, A> = Reader<R, Task<Either<E, A>>>
 ```
 
 These three ingredients are so common that `fp-ts` exports a ready-to-use module, the `ReaderTaskEither` module.
+
+> What is the difference between `ReadonlyArray` and `Array` modules?
+
+The `Array` module predates the `ReadonlyArray` module and will be deprecated in the near future. `ReadonlyArray` is `Array` minus all the mutating functions.
