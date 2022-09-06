@@ -41,7 +41,7 @@ const solution: <E, A>(
 A table comparing `Task` / `TaskEither` with `Promise`. It assumes the following imports:
 
 ```ts
-import { readonlyArray as RA, monoid as M, task as T, taskEither as TE } from 'fp-ts'
+import { monoid as M, task as T, taskEither as TE } from 'fp-ts'
 import { pipe } from 'fp-ts/function'
 ```
 
