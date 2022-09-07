@@ -71,16 +71,21 @@ export const solution: <E, A>(
 A table comparing `Task` / `TaskEither` with `Promise`. It assumes the following imports:
 
 ```ts
-import { monoid as M, task as T, taskEither as TE } from 'fp-ts'
+import {
+  readonlyArray as RA,
+  monoid as M,
+  task as T,
+  taskEither as TE
+} from 'fp-ts'
 import { pipe } from 'fp-ts/function'
 ```
 
-|                                                                                                         | Promise                        | Task                                    | TaskEither                                    |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------ | --------------------------------------- | --------------------------------------------- |
-| Resolve to success                                                                                      | `Promise.resolve(value)`       | `T.of(value)`                           | `TE.of(value)` or `TE.right(value)`           |
-| Resolve to failure                                                                                      | `Promise.reject(value)`        | N/A                                     | `TE.left(value)`                              |
-| Transform the result of a task with the function `f`                                                    | `promise.then(f)`              | `pipe(task, T.map(f))`                  | `pipe(task, TE.map(f))`                       |
-| Perform a task depending on the result of a previous one                                                | `promise.then(getPromise)`     | `pipe(task, T.chain(getTask))`          | `pipe(task, TE.chain(getTaskEither))`         |
-| Execute a list of tasks in parallel                                                                     | `Promise.all(promises)`        | `T.sequenceArray(tasks)`                | `TE.sequenceArray(taskEithers)`               |
-| Execute a list of tasks in parallel, collecting all failures and successes                              | `Promise.allSettled(promises)` | N/A                                     | `T.sequenceArray(taskEithers)`                |
-| Execute a list of tasks and succeed/fail with a single value as soon as one of the tasks succeeds/fails | `Promise.race(promises)`       | `M.concatAll(T.getRaceMonoid())(tasks)` | `M.concatAll(T.getRaceMonoid())(taskEithers)` |
+|                                                                                                         | Promise                        | Task                                    | TaskEither                                                                       |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------ | --------------------------------------- | -------------------------------------------------------------------------------- |
+| Resolve to success                                                                                      | `Promise.resolve(value)`       | `T.of(value)`                           | `TE.of(value)` or `TE.right(value)`                                              |
+| Resolve to failure                                                                                      | `Promise.reject(value)`        | N/A                                     | `TE.left(value)`                                                                 |
+| Transform the result of a task with the function `f`                                                    | `promise.then(f)`              | `pipe(task, T.map(f))`                  | `pipe(task, TE.map(f))`                                                          |
+| Perform a task depending on the result of a previous one                                                | `promise.then(getPromise)`     | `pipe(task, T.chain(getTask))`          | `pipe(task, TE.chain(getTaskEither))`                                            |
+| Execute a list of tasks in parallel                                                                     | `Promise.all(promises)`        | `T.sequenceArray(tasks)`                | `TE.sequenceArray(taskEithers)`                                                  |
+| Execute a list of tasks in parallel, collecting all failures and successes                              | `Promise.allSettled(promises)` | N/A                                     | `T.sequenceArray(taskEithers)` oppure `RA.wilt(T.ApplicativePar)(getTaskEither)` |
+| Execute a list of tasks and succeed/fail with a single value as soon as one of the tasks succeeds/fails | `Promise.race(promises)`       | `M.concatAll(T.getRaceMonoid())(tasks)` | `M.concatAll(T.getRaceMonoid())(taskEithers)`                                    |
