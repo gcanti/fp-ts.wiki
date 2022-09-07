@@ -53,7 +53,7 @@ export const solution: <E, A>(
 
 **Problem**
 
-> What's the simplest way to `console.log` the value of a `TaskEither<E, A>` if the computation is failed?
+> What's the simplest way to `console.log` the error of a `TaskEither<E, A>` if the computation is failed?
 
 **Solution**
 
