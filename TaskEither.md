@@ -43,12 +43,27 @@ const solution: <E, A>(
 **Solution**
 
 ```ts
-import * as TE from 'fp-ts/TaskEither'
 import * as Console from 'fp-ts/Console'
+import * as TE from 'fp-ts/TaskEither'
 
 export const solution: <E, A>(
   fa: TE.TaskEither<E, A>
 ) => TE.TaskEither<E, A> = TE.chainFirstIOK(Console.log)
+```
+
+**Problem**
+
+> What's the simplest way to console.log the value of a TaskEither<E, A> if the computation is failed?
+
+**Solution**
+
+```ts
+import * as Console from 'fp-ts/Console'
+import * as TE from 'fp-ts/TaskEither'
+
+export const solution: <E, A>(
+  fa: TE.TaskEither<E, A>
+) => TE.TaskEither<E, A> = TE.orElseFirstIOK(Console.log)
 ```
 
 # Comparison with `Promise` methods
