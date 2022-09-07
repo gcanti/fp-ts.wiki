@@ -36,6 +36,21 @@ const solution: <E, A>(
 ) => T.Task<ReadonlyArray<E.Either<E, A>>> = T.sequenceArray
 ```
 
+**Problem**
+
+> What's the simplest way to `console.log` the value of a `TaskEither<E, A>` if the computation is successful?
+
+**Solution**
+
+```ts
+import * as TE from 'fp-ts/TaskEither'
+import * as Console from 'fp-ts/Console'
+
+export const solution: <E, A>(
+  fa: TE.TaskEither<E, A>
+) => TE.TaskEither<E, A> = TE.chainFirstIOK(Console.log)
+```
+
 # Comparison with `Promise` methods
 
 A table comparing `Task` / `TaskEither` with `Promise`. It assumes the following imports:
