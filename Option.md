@@ -178,9 +178,9 @@ declare const head: <A>(as: A[]) => A
 
 This function with that signature does not exist and it is impossible to implement (try if you want as an exercise!). It is a partial function.
 
-The `Array<A>` might be empty thus no value can be returned for every possible generic array.
+The value of `Array<A>` might be `[]`, thus head cannot return a value.
 
-Let's make the function total leveraging the `Either<E,A` or `Option<A>` data types:
+Let's make the function total leveraging the `Either<E,A>` or `Option<A>` data types:
 
 ```ts
 import { none, some, Option } from "fp-ts/Option"
@@ -192,17 +192,17 @@ As we can see it is quite trivial to implement a total version of `head` using t
 
 Let's use `Either<E, A>`.
 
-First of all, we need to find how we want to model the failure, as in the case of `Left<E>` we do need to provide a value. Let's settle for a very expressive `Left<"Array is empty">`.
+First of all, we need to find how we want to model the failure, as in the case of `Left<E>` we do need to provide a value for `E`. Let's settle for a very expressive `Left<"Array is empty">`.
 
 ```ts
 import { left, right, Either } from "fp-ts/Option"
 
-const head: <A>(as: A[]) => Either<"Array is empty", A> = as => as.length === 0 ? left("Array is empty") : right(as[0)
+const head: <A>(as: A[]) => Either<"Array is empty", A> = as => as.length === 0 ? left("Array is empty") : right(as[0])
 ```
 
 There are two major problems with the `head` function above:
 
-1) the first regards consumption and implementation of the function: it is not very handy to implement an api for which we have to come up with a value for `Left<E>`.
+1) the first regards consumption and implementation of the function: it is not very handy to implement an api for which we have to come up with a value for `E` in `Left<E>`.
 
 2) The second reason is conceptual: Left<"Array is empty"> is a unit type, it does not contain any additional information that `None` does not! That is: Either<"Array is empty", A> and `Option<A>` are the very same exact type for all practical and conceptual purposes, with the first one just going through more ceremonies.
 
@@ -217,12 +217,12 @@ import { Option } from "fp-ts/Option"
 import { flow } from "fp-ts/Function"
 
 // takes the first element of an Array<A>
-declare const head: <A>(as: A[]): Option<A>
+declare const head: <A>(as: A[]) => Option<A>
 
 // takes the first character of a string, which again, might be empty
 declare const getFirstCharacter: (s: string) => Option<string>
 
-const firstCharacterOfTheFirstString: (ss: string[]): Option<string> = flow(head, getFirstCharacter)
+const firstCharacterOfTheFirstString: (ss: string[]) => Option<string> = flow(head, getFirstCharacter)
 ```
 
 As we can see, there is no way to tell whether the array of strings was empty, or the string was empty in case `None` is returned by `firstCharacterOfTheFirstString`!
