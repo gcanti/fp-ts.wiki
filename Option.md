@@ -224,7 +224,7 @@ declare const head: <A>(as: A[]) => Option<A>
 // takes the first character of a string, which again, might be empty
 declare const getFirstCharacter: (s: string) => Option<string>
 
-const firstCharacterOfTheFirstString: (ss: string[]) => Option<string> = flow(head, getFirstCharacter)
+const firstCharacterOfTheFirstString: (ss: string[]) => Option<string> = flow(head, O.chain(getFirstCharacter))
 ```
 
 As we can see, there is no way to tell whether the array of strings was empty, or the string was empty in case `None` is returned by `firstCharacterOfTheFirstString`!
