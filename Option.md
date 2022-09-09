@@ -280,4 +280,4 @@ Either:
 - there are multiple reasons for "failure". Not the case of `head` or `getFirstCharacter` but definitely the case of `firstCharacterOfTheFirstString`
 - we do want to handle the different reasons for failure in our program
 
-Notice that fp-ts exposes a [natural transformation from `Either` to `Option`](https://gcanti.github.io/fp-ts/modules/Option.ts.html#fromeither) as well. Even if you have a `Left<E>` that contains multiple failure reasons you can always decide that you may not need reasons to handle that if it makes sense in your program.
+Notice that fp-ts exposes a [natural transformation from `Either` to `Option`](https://gcanti.github.io/fp-ts/modules/Option.ts.html#fromeither) as well. Even if you have a `Left<E>` that contains multiple failure reasons you can always decide that you may not need reasons to handle that if it makes sense in your program. There are many reasons, e.g., why an http call, parsing a document or reading a file may fail, but your program may not need to handle those reasons.
