@@ -210,7 +210,9 @@ _But what if I have various computations that may "fail", wouldn't I want to kno
 
 This is a very valid concern that is very common in practice.
 
-Imagine the following scenario, we want to take the first character of an `Array<string>`: this operation may fail because either the array or the first string is empty.
+Imagine the following scenario, we want to take the first character of the first string an `Array<string>`: this operation may fail because either the array or the first string is empty.
+
+This could have a very real use case: the array of strings may represent different sentences and we're tasked to capitalize the first letter of every sentence.
 
 ```ts
 import { Option } from "fp-ts/Option"
