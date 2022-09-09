@@ -204,7 +204,7 @@ There are two major problems with the `head` function above:
 
 1) the first regards consumption and implementation of the function: it is not very handy to implement an api for which we have to come up with a value for `E` in `Left<E>`.
 
-2) The second reason is conceptual: Left<"Array is empty"> is a unit type, it does not contain any additional information that `None` does not! That is: Either<"Array is empty", A> and `Option<A>` are the very same exact type for all practical and conceptual purposes, with the first one just going through more ceremonies.
+2) The second reason is conceptual: `Left<"Array is empty">` is a unit type, it does not contain any additional information that `None` does not! That is: `Either<"Array is empty", A>` and `Option<A>` are the very same exact type for all practical and conceptual purposes, with the first one just going through more ceremonies.
 
 _But what if I have various computations that may "fail", wouldn't I want to know the reason, the fact that the array is empty might be one of them?_
 
