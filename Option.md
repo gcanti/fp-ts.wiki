@@ -176,7 +176,7 @@ Suppose we want to model the function `head` which given an `Array<A>` data type
 declare const head: <A>(as: A[]) => A
 ```
 
-This function with that signature does not exist and it is impossible to implement (try if you want as an exercise!). It is a partial function.
+This function with that signature is impossible to implement (try if you want as an exercise!). It is a partial function.
 
 The value of `Array<A>` might be `[]`, thus head cannot return a value.
 
