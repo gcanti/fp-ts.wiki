@@ -265,14 +265,15 @@ const firstCharacterOfTheFirstString: (ss: string[]) => Either<'Array is empty' 
 );
 ```
 
-As we can see using through natural transformations we can achieve all our goals:
+As we can see going through natural transformations we can achieve all our goals:
 - distinguish why the program has not returned us the first character of the first string
 - preserve the simplest APIs for `head` and `getFirstCharacter` without using an awkward API (that contains the same information as Option<A> for the reasons we have seen before)
 
 ### Conclusion: when to use Either and when to use Option
 
 Option:
-- there is one and only one reason for "failure", as in the case of `head` or `getFirstCharacter`. It is not possible to add any additional information.
+- there is one and only one reason for "failure", as in the case of `head` or `getFirstCharacter`. It is not possible to add any additional information because there is `None` (pun intended), there's one and only one reason those functions can fail (absence of the value).
+
 - we are not interested in the reason it failed. It may make sense in our program that we only want to handle the "happy case" of indeed having `A` but we are not interested in handling the reason it failed.
 
 Either:
