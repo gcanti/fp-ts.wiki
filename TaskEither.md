@@ -1,5 +1,13 @@
 # FAQ
 
+> How can I convert a `TaskEither<E, A>` into a `Task<Either<E, A>>`? 
+
+No conversion needed, they are the same thing (by definition)
+
+```ts
+export interface TaskEither<E, A> extends Task<Either<E, A>> {}
+```
+
 > What's the difference between `ApplyPar` and `ApplySeq`
 
 `ApplyPar` runs tasks in parallel, `ApplySeq` runs tasks sequentially
