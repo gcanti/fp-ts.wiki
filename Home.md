@@ -2,6 +2,7 @@
 
 - [Either](Either)
 - [Option](Option)
+- [ReaderT](ReaderT)
 - [ReadonlyArray](ReadonlyArray)
 - [Task](Task)
 - [TaskEither](TaskEither)
