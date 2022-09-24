@@ -39,6 +39,5 @@
 **Backporting**
 
 - [ ] `FromOption` module
-- [ ] `Witherable` -> `FilterableE`
 - [ ] add logging helpers (`log`, `logError`)
 - [ ] add filter helpers
