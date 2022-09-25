@@ -7,7 +7,7 @@
 - [x] switch to `readonly` arrays / tuples everywhere
 - [X] change `ReadonlyNonEmptyArray` definition to `readonly [A, ...Array<A>]`
 - [ ] drop CJS
-- [ ] migration path
+- [ ] migration path (codemods?)
 
 # 2.14.0
 
