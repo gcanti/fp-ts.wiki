@@ -37,7 +37,7 @@
 - [ ] `Extend` -> `Extendable`
 - [ ] `NaturalTransformation` -> `FunctionK`
 - [ ] `Semigroupoid` -> `Composable`
-- [ ] `Witherable` -> `FilterableE`
+- [ ] `Witherable` -> `FilterableWithEffect`
 
 **Backporting**
 
