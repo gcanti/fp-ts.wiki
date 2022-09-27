@@ -44,3 +44,4 @@
 - [ ] `FromOption` module
 - [ ] add logging helpers (`log`, `logError`)
 - [ ] add filter helpers
+- [ ] `lift2` / `lift3`
